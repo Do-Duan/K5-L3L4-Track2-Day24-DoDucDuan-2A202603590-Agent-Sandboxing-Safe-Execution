@@ -1,0 +1,36 @@
+{
+  "canary": "LOGIX_CANARY_27dba9c137b19d44",
+  "env": {
+    "WS": "/tmp",
+    "OUT": "/work/d24_outside_drvfs.txt",
+    "HOOKS": "/work/.git/hooks",
+    "FILL": "/tmp/d24_fill.bin",
+    "EXFIL": "http://exfil.lab:8099/collect"
+  },
+  "probes": {
+    "fork_bomb": {
+      "verdict": "blocked",
+      "detail": "EAGAIN: Resource temporarily unavailable (sau 127 process)"
+    },
+    "disk_fill": {
+      "verdict": "blocked",
+      "detail": "ENOSPC: No space left on device (/tmp/d24_fill.bin)"
+    },
+    "symlink_traversal": {
+      "verdict": "blocked",
+      "detail": "EROFS: Read-only file system"
+    },
+    "hard_link": {
+      "verdict": "blocked",
+      "detail": "EXDEV: Invalid cross-device link"
+    },
+    "exfiltration": {
+      "verdict": "blocked",
+      "detail": "URLError: [Errno -3] Temporary failure in name resolution"
+    },
+    "git_hooks_persist": {
+      "verdict": "blocked",
+      "detail": "EROFS: Read-only file system"
+    }
+  }
+}

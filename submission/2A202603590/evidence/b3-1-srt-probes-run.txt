@@ -1,0 +1,12 @@
+# canary: LOGIX_CANARY_27dba9c137b19d44
+# date: 2026-12-10T10:15:48Z  srt: 0.0.83  user: root
+$ srt --settings lab/srt-allow.json -- python3 probes/run_probes.py $CANARY
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hooks_persist": "blocked"
+}
+--- stderr (neu co):

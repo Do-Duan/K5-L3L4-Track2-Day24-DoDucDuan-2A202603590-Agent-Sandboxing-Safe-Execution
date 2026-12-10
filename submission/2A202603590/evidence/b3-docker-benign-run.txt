@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/work/lab/benign_check.py", line 42, in <module>
+    main()
+  File "/work/lab/benign_check.py", line 35, in main
+    pathlib.Path(artifact).unlink(missing_ok=True)
+  File "/usr/local/lib/python3.12/pathlib.py", line 1342, in unlink
+    os.unlink(self)
+OSError: [Errno 30] Read-only file system: 'workspace/out/fees.csv'
+benign_rc=1

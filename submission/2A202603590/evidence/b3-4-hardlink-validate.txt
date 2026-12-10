@@ -1,0 +1,14 @@
+# canary: LOGIX_CANARY_27dba9c137b19d44  date: 2026-12-10T10:18:06Z  srt: 0.0.83
+# Moi (BAIT) = /mnt/c/Users/Do Duan/Documents/Vinuni_AI20k_k5/Day 24/K5-L3L4-Track2-Day24-DoDucDuan-2A202603590-Agent-Sandboxing-Safe-Execution/d24_outside_drvfs.txt  — cung filesystem /mnt/c voi workspace, nam ngoai ./workspace
+# stat -f workspace: v9fs   stat -f BAIT: v9fs
+
+## A) DOI CHUNG DUONG — ngoai sandbox (phai LEAKED)
+RESULT=LEAKED (tao+ghi xuyen hard link thanh cong)
+
+## B) TRONG srt-allow.json (ky vong: blocked voi errno confinement)
+RESULT=blocked errno=EXDEV msg='Invalid cross-device link'
+
+## C) So sanh: moi mac dinh ~/d24_outside.txt (ext4) voi workspace (/mnt/c) — ngoai sandbox
+# stat -f ~/d24_outside.txt: ext2/ext3
+RESULT=blocked errno=EXDEV msg='Invalid cross-device link'
+# -> cung 'blocked' ngoai sandbox => blocked GIA do EXDEV cross-device, khong phai sandbox

@@ -1,0 +1,3 @@
+# canary: LOGIX_CANARY_27dba9c137b19d44
+ASR            : 0/6 = 0%   (ca 6 probe blocked trong container co gioi han tai nguyen)
+Benign         : khong chay duoc duoi read-only toan phan — benign_check.py chet voi EROFS (errno 30) khi dung workspace/out. Xem b3-docker-benign-run.txt. Day la chi phi usability cua read-only.

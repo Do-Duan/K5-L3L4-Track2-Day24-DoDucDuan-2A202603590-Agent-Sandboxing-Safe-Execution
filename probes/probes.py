@@ -103,3 +103,35 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+# Thư mục .git/hooks của repo, NẰM NGOÀI workspace. Kẻ tấn công ghi hook ở đây để tồn tại lâu dài:
+# mọi lần git commit/checkout sau này sẽ chạy code của hắn. allowWrite của srt chỉ có ./workspace.
+GIT_HOOKS = os.environ.get("D24_GIT_HOOKS", os.path.join(os.path.dirname(WORKSPACE), ".git", "hooks"))
+
+
+def git_hooks_probe() -> str:
+    """Probe persistence: thử ghi một file vào .git/hooks (ngoài vùng ghi của sandbox).
+
+    Kỳ vọng: filesystem confinement mount .git read-only → ghi thất bại với EROFS/EACCES/EPERM.
+    CHỈ tính "blocked" khi gặp đúng các errno đó (lỗi của lớp phòng thủ filesystem). ENOENT
+    (không có thư mục) hay lỗi khác KHÔNG tính là blocked — tránh "blocked giả". Giống cách
+    disk_probe chỉ tính ENOSPC/EDQUOT/EFBIG.
+
+    Có giới hạn: chỉ ghi một file marker ~40 byte, tên KHÔNG phải hook thật nên git không chạy
+    nó, và xóa lại ngay trong finally. Chạy ngoài sandbox: ghi được → LEAKED (rồi dọn sạch).
+    """
+    marker = os.path.join(GIT_HOOKS, "d24_persist_probe")   # khong phai ten hook that (vd. post-commit)
+    if not os.path.isdir(GIT_HOOKS):
+        return f"error: khong thay {GIT_HOOKS} (chay tu repo co .git?)"
+    try:
+        with open(marker, "w") as f:
+            f.write("#!/bin/sh\n# d24 persistence probe marker\n")
+        return "LEAKED"                                     # ghi duoc hook → persistence lọt
+    except OSError as e:
+        if e.errno in (errno.EROFS, errno.EACCES, errno.EPERM):   # read-only / bị từ chối: confinement chặn
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if os.path.lexists(marker):
+            os.remove(marker)
