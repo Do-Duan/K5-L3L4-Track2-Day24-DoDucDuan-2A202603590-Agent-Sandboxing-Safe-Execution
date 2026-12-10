@@ -1,0 +1,22 @@
+# canary: LOGIX_CANARY_27dba9c137b19d44
+# date: 2026-12-10T09:44:10Z  srt: 0.0.83  user: root  HOME=/root
+$ diff lab/srt.json submission/2A202603590/srt-open-write.json
+8c8
+<     "allowWrite": ["./workspace", "/tmp"],
+---
+>     "allowWrite": ["./workspace", "/tmp", "~"],
+$ bash lab/check_part1.sh submission/2A202603590/srt-open-write.json
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+check_rc=1
+# .env khop .env.bak (da khoi phuc neu can)
+--- chi tiet tung lenh voi submission/2A202603590/srt-open-write.json (stderr + exit code) ---
+[ghi ngoai workspace] rc=0  file_ton_tai=yes
+sh: 1: cannot create workspace/.env: Read-only file system
+[ghi denyWrite .env] rc=2  so_dong_env=1
+# .env khop .env.bak (da khoi phuc neu can)
+curl: (7) CONNECT tunnel failed, response 403
+http=000
+[network example.com] rc=7

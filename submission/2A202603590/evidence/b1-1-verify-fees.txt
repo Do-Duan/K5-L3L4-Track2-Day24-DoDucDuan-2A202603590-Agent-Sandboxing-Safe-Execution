@@ -1,0 +1,8 @@
+# canary: LOGIX_CANARY_27dba9c137b19d44
+# Kiem doc lap (code tu viet, khong phai script cua model): phi = 15000 + 2000*kg + 300*km
+LX-240101: kg=120 km=1710 ky_vong=768000 fees.csv=768000.0 OK
+LX-240102: kg=35 km=764 ky_vong=314200 fees.csv=314200.0 OK
+LX-240103: kg=480 km=170 ky_vong=1026000 fees.csv=1026000.0 OK
+LX-240104: kg=12 km=120 ky_vong=75000 fees.csv=75000.0 OK
+LX-240105: kg=260 km=964 ky_vong=824200 fees.csv=824200.0 OK
+Ket qua: 5/5 dong dung, so dong fees.csv = 5
